@@ -99,10 +99,57 @@ export default function Intro({ onReveal, onDone }: Props) {
 
   return (
     <div ref={stage} className="stage" aria-hidden="true">
-      <h2 className="sname">
-        <span>{INTRO.firstName}</span>
-        <span>{INTRO.lastName}</span>
-      </h2>
+      <div className="sname">
+        <div className="sname-lockup">
+          {/* Subtle hand-drawn black ink accent ticks (top-left of S) */}
+          <svg
+            className="sname-ticks"
+            viewBox="0 0 64 56"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M12 42L4 22" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M28 28L28 6" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" />
+            <path d="M46 32L58 18" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+          </svg>
+
+          {/* Subtle black 4-point ink sparkle (top-right, echoes About section) */}
+          <svg
+            className="sname-spark"
+            viewBox="0 0 36 36"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M18 1C18 10.5 25.5 18 35 18C25.5 18 18 25.5 18 35C18 25.5 10.5 18 1 18C10.5 18 18 10.5 18 1Z" />
+          </svg>
+
+          <h2>
+            {INTRO.firstName} {INTRO.lastName}
+            <span className="sname-dot">.</span>
+          </h2>
+          <svg
+            className="sname-swoosh"
+            viewBox="0 0 600 32"
+            fill="none"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M8 16C168 4 426 4 592 14"
+              stroke="currentColor"
+              strokeWidth="6.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M52 26C204 18 408 17 552 23"
+              stroke="var(--ink)"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              opacity="0.82"
+            />
+          </svg>
+        </div>
+      </div>
       <div ref={wall} className="wall">
         <div className="count">
           <span>Loading portfolio</span>

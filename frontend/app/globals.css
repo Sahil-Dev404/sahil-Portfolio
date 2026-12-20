@@ -20,6 +20,7 @@
   --pants-far: #C9CCD4;
   --sweat: #9FD3FF;
   --display: var(--font-display), 'Times New Roman', Georgia, serif;
+  --intro-display: var(--font-intro), var(--font-signature), 'Caveat', cursive;
   --body: var(--font-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: var(--font-mono), ui-monospace, Menlo, Consolas, monospace;
   --signature: var(--font-signature), 'Caveat', 'Cedarville Cursive', cursive;
@@ -45,28 +46,77 @@ body {
 }
 
 .stage {
-  --size: clamp(4rem, min(22vw, 36svh), 24rem);   /* name font size */
+  --size: clamp(3.8rem, min(20vw, 40svh), 22rem);   /* bigger, bolder one-line Caveat Brush */
   position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none;
-  background: var(--ground);
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: 0 0;
   animation: gone 0s linear 12s forwards;          /* failsafe: hides the stage if JS never runs */
 }
 @keyframes gone { to { visibility: hidden; } }
 
 .sname {
-  position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%);
+  position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%) rotate(-1.5deg);
   margin: 0; text-align: center; color: var(--accent);
-  font: 900 var(--size)/.82 var(--display);
-  letter-spacing: -.02em; text-transform: uppercase;
+  font: 400 var(--size)/.95 var(--intro-display);
+  letter-spacing: -.01em;
 }
-.sname span { display: block; }
+.sname-lockup {
+  display: inline-block;
+  position: relative;
+  max-width: 94vw;
+}
+.sname h2 {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  text-shadow: 0.022em 0.026em 0 var(--ink);
+}
+.sname-dot {
+  display: inline;
+  color: var(--ink);
+  text-shadow: none;
+}
+.sname-ticks {
+  position: absolute;
+  top: -0.02em;
+  left: -0.14em;
+  width: clamp(22px, 0.24em, 56px);
+  height: auto;
+  color: var(--ink);
+  opacity: 0.92;
+  pointer-events: none;
+}
+.sname-spark {
+  position: absolute;
+  top: 0.04em;
+  right: -0.12em;
+  width: clamp(18px, 0.16em, 40px);
+  height: auto;
+  color: var(--ink);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.sname-swoosh {
+  display: block;
+  width: 99%;
+  height: clamp(16px, 2.8svh, 32px);
+  margin: clamp(-14px, -1.6svh, -4px) auto 0;
+  color: var(--accent);
+  opacity: 0.95;
+}
 
 .wall { position: absolute; inset: 0; background: var(--wall); will-change: transform; }
 .count { position: absolute; left: 24px; bottom: 5svh; display: flex; gap: 14px; color: var(--wall-fg);
          font: 400 .75rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .count span:last-child { font-variant-numeric: tabular-nums; }
 
-/* The character's feet sit on the bottom edge of the name block. */
-.kid { position: absolute; left: 0; bottom: calc(50% - .82 * var(--size) - 4px); display: flex; align-items: flex-end; will-change: transform; }
+/* The character's feet sit along the bottom edge of the name block. */
+.kid { position: absolute; left: 0; bottom: calc(50% - .46 * var(--size) - 6px); display: flex; align-items: flex-end; will-change: transform; }
 
 /* Reveal of the simple page after the name page starts to leave */
 @media (prefers-reduced-motion: no-preference) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Mono, Instrument_Sans, Caveat } from "next/font/google";
+import { Playfair_Display, DM_Mono, Instrument_Sans, Caveat, Caveat_Brush } from "next/font/google";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -30,6 +30,13 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const caveatBrush = Caveat_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-intro",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Sahil Saini — Portfolio",
   description: "Personal portfolio of Sahil Saini, full-stack engineer and motion designer.",
@@ -43,7 +50,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${dmMono.variable} ${instrumentSans.variable} ${caveat.variable}`}
+      className={`${playfair.variable} ${dmMono.variable} ${instrumentSans.variable} ${caveat.variable} ${caveatBrush.variable}`}
     >
       <body>{children}</body>
     </html>
