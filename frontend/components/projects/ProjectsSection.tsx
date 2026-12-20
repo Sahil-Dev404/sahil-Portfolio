@@ -184,7 +184,7 @@ export function ProjectsSection() {
                   )}
                 </div>
                 <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-zinc-950 font-[var(--display)] mt-2">
-                  {inspectedItem.name}
+                  {inspectedItem.fullTitle || inspectedItem.name}
                 </h3>
               </div>
 
@@ -240,10 +240,13 @@ export function ProjectsSection() {
 
               {/* Visual Patent / Blueprint Schematic Image */}
               {inspectedItem.image && (
-                <div className="relative aspect-[16/9] max-h-[340px] w-full overflow-hidden rounded-2xl border border-zinc-300/90 bg-[#F4F1EA] shadow-inner flex items-center justify-center p-3">
+                <div
+                  className="relative aspect-[16/9] max-h-[340px] w-full overflow-hidden rounded-2xl border border-zinc-300/90 bg-[#F4F1EA] shadow-inner flex items-center justify-center p-3"
+                  style={inspectedItem.imageBg ? { backgroundColor: inspectedItem.imageBg } : undefined}
+                >
                   <img
                     src={inspectedItem.image}
-                    alt={inspectedItem.name}
+                    alt={inspectedItem.fullTitle || inspectedItem.name}
                     className="size-full object-contain filter contrast-105"
                   />
                   <span className="absolute bottom-3 right-3 rounded-full bg-zinc-950 px-3 py-1 text-xs font-mono font-bold tracking-wider text-white shadow-md">
@@ -294,10 +297,82 @@ export function ProjectsSection() {
               <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-500 mb-2">
                 Project Overview &amp; Implementation Details
               </h4>
-              <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-sans">
+              <p className="text-sm sm:text-base text-zinc-700 leading-relaxed font-sans whitespace-pre-line">
                 {inspectedItem.longDescription || inspectedItem.description}
               </p>
             </div>
+
+            {/* Verified Metrics & Benchmarks Strip */}
+            {inspectedItem.metrics && inspectedItem.metrics.length > 0 && (
+              <div className="mt-6">
+                <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-500 mb-3">
+                  Verified Metrics &amp; Benchmarks
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {inspectedItem.metrics.map((m) => (
+                    <div
+                      key={m.label}
+                      className="p-3.5 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs"
+                    >
+                      <span className="block text-[0.65rem] font-mono uppercase tracking-wider text-zinc-500">
+                        {m.label}
+                      </span>
+                      <span className="mt-1 block text-lg font-extrabold tracking-tight text-zinc-950 font-mono">
+                        {m.value}
+                      </span>
+                      {m.note && (
+                        <span className="mt-1 block text-[0.7rem] text-zinc-500 leading-snug font-sans">
+                          {m.note}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Problem Solved Section */}
+            {inspectedItem.problemSolved && (
+              <div className="mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs">
+                <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-500 mb-2">
+                  Problem Solved
+                </h4>
+                <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed font-sans">
+                  {inspectedItem.problemSolved.intro}
+                </p>
+                <ol className="mt-3 space-y-2 text-xs sm:text-sm text-zinc-800 font-sans list-decimal list-inside">
+                  {inspectedItem.problemSolved.points.map((point, i) => (
+                    <li key={i} className="leading-relaxed">
+                      {point}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {/* Key Features Section */}
+            {inspectedItem.features && inspectedItem.features.length > 0 && (
+              <div className="mt-6">
+                <h4 className="text-xs font-mono font-bold tracking-widest uppercase text-zinc-500 mb-3">
+                  Key Features
+                </h4>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {inspectedItem.features.map((feat) => (
+                    <div
+                      key={feat.title}
+                      className="p-4 rounded-2xl bg-white border border-zinc-200/90 shadow-2xs"
+                    >
+                      <h5 className="text-xs sm:text-sm font-bold text-zinc-950 font-sans">
+                        {feat.title}
+                      </h5>
+                      <p className="mt-1.5 text-xs text-zinc-600 leading-relaxed font-sans">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Key Engineering Milestones & Results */}
             {inspectedItem.highlights && inspectedItem.highlights.length > 0 && (
@@ -317,22 +392,62 @@ export function ProjectsSection() {
               </div>
             )}
 
-            {/* Technology Stack Tags */}
-            {inspectedItem.tech && (
+            {/* Technology Stack Tags / Categorized Stack */}
+            {inspectedItem.techGroups && inspectedItem.techGroups.length > 0 ? (
               <div className="mt-6 pt-4 border-t border-zinc-200">
-                <span className="block text-[0.68rem] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                <span className="block text-[0.68rem] font-mono uppercase tracking-wider text-zinc-500 mb-3">
                   Technologies, Frameworks &amp; Libraries
                 </span>
-                <div className="flex flex-wrap gap-2">
-                  {inspectedItem.tech.split(" · ").map((t) => (
-                    <span
-                      key={t}
-                      className="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-900 border border-zinc-300/80 text-xs font-mono font-medium shadow-2xs"
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {inspectedItem.techGroups.map((group) => (
+                    <div
+                      key={group.label}
+                      className="p-3 rounded-xl bg-zinc-100/80 border border-zinc-200/90"
                     >
-                      {t}
-                    </span>
+                      <span className="block text-[0.65rem] font-mono font-bold uppercase tracking-wider text-zinc-500">
+                        {group.label}
+                      </span>
+                      <span className="mt-1 block text-xs sm:text-sm text-zinc-900 font-sans">
+                        {group.items}
+                      </span>
+                    </div>
                   ))}
                 </div>
+              </div>
+            ) : (
+              inspectedItem.tech && (
+                <div className="mt-6 pt-4 border-t border-zinc-200">
+                  <span className="block text-[0.68rem] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                    Technologies, Frameworks &amp; Libraries
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {inspectedItem.tech.split(" · ").map((t) => (
+                      <span
+                        key={t}
+                        className="px-3 py-1 rounded-lg bg-zinc-100 text-zinc-900 border border-zinc-300/80 text-xs font-mono font-medium shadow-2xs"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )
+            )}
+
+            {/* Future Roadmap */}
+            {inspectedItem.roadmap && inspectedItem.roadmap.length > 0 && (
+              <div className="mt-6 pt-4 border-t border-zinc-200">
+                <span className="block text-[0.68rem] font-mono uppercase tracking-wider text-zinc-500 mb-2">
+                  Future Roadmap
+                </span>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-zinc-700 font-sans">
+                  {inspectedItem.roadmap.map((item, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="text-zinc-400 font-mono mt-0.5">→</span>
+                      <span className="leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 

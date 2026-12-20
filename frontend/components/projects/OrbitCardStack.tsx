@@ -18,8 +18,25 @@ export interface ProjectDiagramStep {
   desc: string;
 }
 
+export interface ProjectFeature {
+  title: string;
+  desc: string;
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+export interface ProjectTechGroup {
+  label: string;
+  items: string;
+}
+
 export interface OrbitStackItem {
   name: string;
+  fullTitle?: string;
   role: string;
   description: string;
   longDescription?: string;
@@ -27,12 +44,22 @@ export interface OrbitStackItem {
   initials?: string;
   stat?: string;
   image?: string;
+  imageFit?: "cover" | "contain";
+  imageBg?: string;
   tag?: string;
   href?: string;
   tech?: string;
+  techGroups?: ProjectTechGroup[];
   github?: string;
   live?: string;
   highlights?: string[];
+  problemSolved?: {
+    intro: string;
+    points: string[];
+  };
+  features?: ProjectFeature[];
+  metrics?: ProjectMetric[];
+  roadmap?: string[];
   diagramSteps?: ProjectDiagramStep[];
 }
 
@@ -140,32 +167,131 @@ export const AI_RESEARCH_PROJECTS: OrbitStackItem[] = [
     ],
   },
   {
-    name: "Forest Fire Prediction System",
-    role: "Meteorological ML & Wildfire Modeling",
+    name: "FinSight — Financial RAG",
+    fullTitle:
+      "FinSight — AI-Powered Investor Intelligence Platform (RAG Financial Research Assistant)",
+    role: "RAG Financial Research Assistant",
     description:
-      "Predicts Algerian Forest Fire Weather Index (FWI) from 246 meteorological records, achieving R² = 0.9842 using L2 Ridge Regularization.",
+      "Full-stack RAG platform for querying 10-K/10-Q filings and earnings transcripts using local MiniLM embeddings, ChromaDB, and Gemini with page-level citations.",
     longDescription:
-      "An end-to-end meteorological machine learning system designed to forecast the Forest Fire Weather Index (FWI) using 246 observations from the Bejaia and Sidi Bel-abbes regions of Algeria. Evaluates temperature, relative humidity, wind speed, precipitation, and moisture indices (FFMC, DMC, ISI) to predict fire hazard severity, deployed as a live cloud application on Render.",
-    tech: "Python · Scikit-learn · Flask · Pandas · NumPy · Render",
-    accent: "#ff9f68",
-    initials: "FF",
-    stat: "R² = 0.9842",
-    tag: "Wildfire Modeling",
-    image: "/images/projects/forest-fire-architecture.jpg",
-    github: "https://github.com/Sahil-Dev404/forest-fire-ml",
-    live: "https://forest-fire-ml-2.onrender.com/",
+      "FinSight is a full-stack Retrieval-Augmented Generation (RAG) financial research platform built to help investors, equity analysts, and finance students analyze complex corporate disclosures using natural language. Users can upload multiple financial PDFs—such as annual reports (Form 10-K), quarterly filings (Form 10-Q), and earnings call transcripts—and immediately search across them, filter by company, reporting year, or document type, and ask multi-turn follow-up questions. Designed with a decoupled React + TypeScript frontend and a modular FastAPI + LangChain backend, FinSight pairs local Hugging Face embeddings (sentence-transformers/all-MiniLM-L6-v2) and persistent ChromaDB vector storage with Google Gemini to produce grounded answers. Every response is strictly constrained to retrieved document passages, guarded against prompt injection, and backed by verifiable source citations (document name, exact page number, relevance score, and quoted excerpt) plus full retrieved-chunk inspection so users can audit every figure.",
+    tech: "FastAPI · LangChain · ChromaDB · Gemini · MiniLM · React · TypeScript",
+    techGroups: [
+      {
+        label: "Backend & API",
+        items: "Python, FastAPI, Uvicorn, Pydantic, SQLAlchemy (SQLite)",
+      },
+      {
+        label: "AI & Retrieval",
+        items:
+          "LangChain (LCEL), Google Gemini API, Hugging Face Sentence Transformers (all-MiniLM-L6-v2), ChromaDB, PyPDF",
+      },
+      {
+        label: "Frontend",
+        items: "React, TypeScript, Vite",
+      },
+      {
+        label: "Testing & Evaluation",
+        items: "Pytest, RAGAS",
+      },
+    ],
+    accent: "#3b82f6",
+    initials: "FS",
+    stat: "15.04 ms Retrieval",
+    tag: "Financial RAG",
+    image: "/images/projects/finsight-architecture.jpg",
+    imageFit: "contain",
+    imageBg: "#F4F7FB",
+    github: "https://github.com/Sahil-Dev404/FinSight",
+    problemSolved: {
+      intro:
+        "Understanding a company's financial health or comparing competitors requires sifting through hundreds of pages of annual reports, income statements, balance sheets, tax footnotes, and management commentary. Reading these filings manually is slow and error-prone, while traditional Ctrl+F keyword searches miss semantic relationships—for instance, searching for \"what drove revenue growth\" fails when a filing phrases it as \"net sales increased primarily due to higher Pro model demand.\" At the same time, sending raw questions to a standalone LLM without document grounding risks hallucinated financial numbers and unverifiable claims.",
+      points: [
+        "Automating PDF validation, non-destructive financial text cleaning, overlapping chunking, and SHA-256 duplicate prevention while preserving exact page boundaries.",
+        "Indexing chunks locally in persistent ChromaDB with structured metadata so multi-company and multi-year queries retrieve only relevant passages.",
+        "Enforcing evidence-based generation with conversational follow-up query rewriting, explicit insufficient-evidence refusals when data is missing, and verifiable page-level citations for every answer.",
+      ],
+    },
+    features: [
+      {
+        title: "Multi-Document PDF Ingestion",
+        desc: "Validates PDFs (extension, size limit, %PDF- header), prevents duplicate uploads via SHA-256 hashing, cleans extraction noise without altering numbers/percentages/tables, and splits text into overlapping 1,000-character chunks (200-char overlap) linked to exact 1-based page numbers.",
+      },
+      {
+        title: "Persistent Semantic Search & Filtering",
+        desc: "Generates local 384-dim embeddings (all-MiniLM-L6-v2) stored in persistent ChromaDB with dynamic metadata filters (Company, Financial Year, Document Type, Top-K) and synchronized deletion across SQLite, ChromaDB, and disk.",
+      },
+      {
+        title: "Conversational RAG & Verifiable Citations",
+        desc: "Uses LangChain (LCEL) and Google Gemini (gemini-3.5-flash-lite) with follow-up query rewriting, prompt-injection isolation (<retrieved_context>), inline + expandable page citations, and full retrieved chunk inspection.",
+      },
+      {
+        title: "Decoupled Full-Stack Architecture",
+        desc: "FastAPI REST backend with Pydantic validation and SQLite session/document tracking, paired with a clean React + TypeScript dashboard.",
+      },
+      {
+        title: "Testing & Evaluation",
+        desc: "Automated Pytest suite plus retrieval benchmarking (Precision@K, Recall@K, MRR, latency) and a RAGAS evaluation pipeline.",
+      },
+    ],
+    metrics: [
+      {
+        label: "Indexed Corpus",
+        value: "1,393 chunks",
+        note: "298 pages (Apple & NVIDIA annual reports)",
+      },
+      {
+        label: "Avg Retrieval Latency",
+        value: "15.04 ms",
+        note: "8 verified Apple 10-K queries, Top-K = 5",
+      },
+      {
+        label: "MRR / Recall@5",
+        value: "0.6875 / 47.92%",
+        note: "Retrieval benchmark across verified queries",
+      },
+      {
+        label: "Automated Tests",
+        value: "10 / 10",
+        note: "Pytest passing; TS + Vite build clean",
+      },
+    ],
     highlights: [
-      "246 meteorological records analyzed spanning temperature, RH, wind speed, rain, FFMC, DMC, and ISI.",
-      "Conducted extensive EDA, correlation heatmaps, and multicollinearity handling across Algerian wildfire zones.",
-      "Ridge Regression model achieved exceptional accuracy with R² = 0.9842, MSE = 0.045, and MAE = 0.158.",
-      "Lightweight, production-ready Flask application deployed live on Render with automated standard scaling inference.",
+      "Indexed Corpus: 1,393 vector chunks across 298 pages (Apple & NVIDIA annual reports).",
+      "Retrieval Benchmark (8 verified Apple 10-K queries, Top-K = 5): 15.04 ms average retrieval latency, 0.6875 MRR, 47.92% Recall@5.",
+      "Automated Tests: 10/10 Pytest unit & integration tests passing; TypeScript + Vite production build passing with zero errors.",
+    ],
+    roadmap: [
+      "Hybrid search (BM25 + dense embeddings) and cross-encoder reranking",
+      "Table-aware PDF parsing and multi-company query decomposition",
+      "Streaming responses, GraphRAG knowledge graph, and LangGraph agentic financial tools",
     ],
     diagramSteps: [
-      { step: "01", title: "Climatic Data Ingestion", desc: "246 observations spanning Algerian regions (Temperature, Humidity, Wind, Rain, FFMC, DMC, ISI)" },
-      { step: "02", title: "Data Preprocessing & Scaling", desc: "Handling missing data, feature scaling via StandardScaler, and regional categorical encoding" },
-      { step: "03", title: "Regression Benchmarking", desc: "Evaluated Linear, Ridge, Lasso, and ElasticNet models against Fire Weather Index (FWI)" },
-      { step: "04", title: "Ridge Regularization (λ=1.0)", desc: "Achieved outstanding predictive accuracy with R² = 0.9842 and minimal generalization error" },
-      { step: "05", title: "Cloud Web Deployment", desc: "Flask microservice deployed live on Render for real-time hazard estimation and scoring" },
+      {
+        step: "01",
+        title: "PDF Validation & Dedupe",
+        desc: "Checks extension, size limit & %PDF- header; prevents duplicate uploads via SHA-256 hashing",
+      },
+      {
+        step: "02",
+        title: "Cleaning & Chunking",
+        desc: "Non-destructive PyPDF extraction split into 1,000-char overlapping chunks (200-char) with 1-based page tags",
+      },
+      {
+        step: "03",
+        title: "Embeddings & ChromaDB",
+        desc: "Local 384-dim all-MiniLM-L6-v2 vectors persisted with company, year, and doc-type metadata",
+      },
+      {
+        step: "04",
+        title: "Grounded RAG Generation",
+        desc: "LangChain (LCEL) + Gemini (gemini-3.5-flash-lite) with query rewriting & <retrieved_context> isolation",
+      },
+      {
+        step: "05",
+        title: "Citations & Audit UI",
+        desc: "React + TypeScript dashboard showing inline page citations, relevance scores, and full chunk inspection",
+      },
     ],
   },
 ];
@@ -249,11 +375,17 @@ function Portrait({ item }: { item: OrbitStackItem }) {
 
   if (item.image) {
     return (
-      <div className={shared}>
+      <div
+        className={shared}
+        style={item.imageBg ? { backgroundColor: item.imageBg } : undefined}
+      >
         <img
           src={item.image}
           alt={item.name}
-          className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+          className={cn(
+            "h-full w-full transition-transform duration-500 hover:scale-[1.03]",
+            item.imageFit === "contain" ? "object-contain p-1.5" : "object-cover",
+          )}
           loading="eager"
         />
         <span className="absolute bottom-4 right-4 rounded-full bg-zinc-950 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-white shadow-md">
