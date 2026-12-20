@@ -1,128 +1,124 @@
-# Portfolio Project
+# Sahil Saini — Personal Portfolio
 
-A modern portfolio featuring a custom GSAP walk-and-reveal intro animation, built with Next.js (App Router), TypeScript, Tailwind CSS, and a FastAPI starter backend.
+Welcome to the repository for my personal portfolio website. I built this site to bring my work together in one place — showcasing my background in AI/ML, research interests, hands-on engineering projects, internships, and technical toolkit, all wrapped in an interactive editorial interface.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=flat-square&logo=fastapi&logoColor=white)
+
+---
+
+## About Me
+
+I'm **Sahil Saini**, an AI/ML Engineer and Researcher based in India. I enjoy exploring how machine learning models learn, reason, and solve practical problems — moving from research ideas to working, full-stack systems.
+
+My current focus areas include:
+- **Graph Neural Networks (GNNs)** and geometric deep learning
+- **Deep Learning & Predictive Modeling** (multiclass pipelines, regression, feature engineering)
+- **NLP & RAG Systems** (semantic search, document intelligence, verifiable citations)
+- **Data Structures, Algorithms & Reasoning Trees**
+
+Beyond research, I've completed internships as an ML Intern at **FlyRank AI** (forecasting content performance states with leakage-aware multiclass pipelines) and as an AI Intern at **IBM SkillsBuild** (building agentic AI workflows with LangGraph and n8n aligned with UN SDGs).
+
+---
+
+## Key Features
+
+- **Animated Wall-Push Intro** — A custom GSAP + Lottie opening sequence where a character pushes back a black loading curtain to reveal my name, complete with progress tracking, `Escape` / button skip, replay from the navbar, and `prefers-reduced-motion` support.
+- **Desk-Collage Hero** — An editorial flat-lay layout on a 44px graph-paper grid featuring a swaying lanyard ID badge, animated boarding pass with a laser-scan hover effect, interactive thruster rocket, clickable vinyl record toggle, terminal card, sneaker polaroids, vinyl social stickers, and a 2×2 lab journal board — with dedicated layouts for mobile and desktop.
+- **Editorial About Section** — A monospace manifesto paired with grid-snapped interactive 3D wireframe hotspots (`torus`, `wave`).
+- **Scroll-Animated Experience Timeline** — A cursive SVG path driven by Framer Motion's `useScroll` and `useSpring` that traces through my research and internship milestones as you scroll.
+- **Interactive Skills Cloud** — 35 technologies organized across 7 filterable categories (*Deep Learning*, *Machine Learning*, *Data & Analytics*, *NLP*, *Web & Full-Stack*, *Languages*, *MLOps & Tools*) with brand SVG icons and subtle organic rotations.
+- **Orbit Card Stack Project Showcase** — A responsive, keyboard- and touch-swipe-friendly card stack where clicking any card opens a full specification modal with architecture diagrams, step-by-step pipeline flows, metrics, highlights, tech stack breakdowns, and links to source code and live demos.
+- **Contact Section & Backend API** — Direct links with one-click email copy plus a form integrated with Formspree, backed by a lightweight FastAPI service (`GET /api/health`, `POST /api/contact`).
+- **Interactive Footer** — A live IST clock, quick navigation, an infinite scrolling marquee of doodle/photo cards, and a mouse-tracking star character that triggers confetti bursts and quotes when clicked.
+- **Responsive Design** — Tailored mobile navigation pills, touch-swipe gestures on the project stack, and adaptive collage layouts across phone, tablet, and desktop breakpoints.
+
+---
+
+## Featured Projects
+
+| Project | Focus | Highlight | Links |
+| :--- | :--- | :--- | :--- |
+| **Student Performance Predictor** | End-to-End ML Pipeline | R² = 0.88 (9-model benchmark) | [Code](https://github.com/Sahil-Dev404/End-to-End-Student-Performance-Indicator) · [Live](https://end-to-end-student-performance-indicator.onrender.com/) |
+| **Shelf Sense — Book Recommender** | Content-Based NLP | 15K TF-IDF features | [Code](https://github.com/Sahil-Dev404/Book-Recommendation-System) · [Live](https://book-recommendation-system-l2x7.onrender.com/) |
+| **SOCLens — Compliance AI** | Privacy-First Security Audit | SOC 2 Type 1 & 2 parsing | [Code](https://github.com/Sahil-Dev404/System-and-Organization-controls-2-report-info-extraction) · [Live](https://system-and-organization-controls-2.vercel.app/) |
+| **FinSight — Financial RAG** | Investor Intelligence / RAG | 15.04 ms avg retrieval, 1,393 chunks | [Code](https://github.com/Sahil-Dev404/FinSight) |
+
+---
+
+## Tech Stack
+
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript 5
+- **Styling & Typography:** Tailwind CSS 4, PostCSS, `clsx`, `tailwind-merge`, Google Fonts (`Playfair Display`, `DM Mono`, `Instrument Sans`, `Caveat`)
+- **Motion & UI Libraries:** GSAP (`@gsap/react`), Framer Motion, `lottie-web`, `lucide-react`
+- **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `email-validator`
+- **Integrations & Hosting:** Formspree (contact form submissions), Vercel (frontend), Render (backend Blueprint)
+
+---
 
 ## Project Structure
 
-```
-portfolio/
-├── frontend/                        (Next.js app, everything the browser runs)
+```text
+sahil-Portfolio/
+├── frontend/                              # Next.js 16 App Router frontend
 │   ├── app/
-│   │   ├── layout.tsx               (fonts via next/font, metadata, <html lang="en">)
-│   │   ├── page.tsx                 (server component, renders <Home />)
-│   │   └── globals.css              (tokens, intro styles, reveal animation)
+│   │   ├── layout.tsx                     # Root layout, fonts, metadata
+│   │   ├── page.tsx                       # Entry page rendering <Home />
+│   │   └── globals.css                    # Design tokens, grid texture, keyframes
 │   ├── components/
-│   │   ├── Home.tsx                 ("use client": owns replay state, renders Intro + SimplePage)
-│   │   ├── SimplePage.tsx           (the plain placeholder page)
-│   │   └── intro/
-│   │       ├── Intro.tsx            ("use client": the GSAP timeline and markup)
-│   │       ├── intro.config.ts      (timings and name, easy to tweak)
-│   │       ├── Character.tsx        (inline SVG character)
-│   │       └── Character.module.css (walk cycle keyframes)
-│   ├── public/
-│   │   └── reference/
-│   │       ├── 01-end-of-push.png   (screenshot 1)
-│   │       ├── 02-mid-push.png      (screenshot 2)
-│   │       └── 03-start-of-push.png (screenshot 3)
-│   ├── .env.example                 (NEXT_PUBLIC_API_URL=http://localhost:8000)
-│   ├── next.config.ts
-│   ├── tsconfig.json
-│   └── package.json
-├── backend/                         (FastAPI starter, not needed by the intro yet)
+│   │   ├── Home.tsx                       # Intro replay & reveal state
+│   │   ├── SimplePage.tsx                 # Main section composition
+│   │   ├── intro/                         # GSAP wall-push intro & Lottie character
+│   │   ├── hero/                          # Desk collage hero & interactive rocket
+│   │   ├── about/                         # Editorial manifesto section
+│   │   ├── experience/                    # Scroll-animated SVG timeline
+│   │   ├── skills/                        # Filterable technical skill cloud
+│   │   ├── projects/                      # Orbit card stack & full spec modal
+│   │   ├── contact/                       # Direct channels & contact form
+│   │   ├── footer/                        # Live clock, marquee & star widget
+│   │   ├── interactive/                   # 3D wireframe hotspots & particles
+│   │   └── icons/                         # Social SVG icons
+│   ├── lib/utils.ts                       # Class name helper utility
+│   ├── public/                            # Images, Lottie JSONs & SVG assets
+│   └── package.json                       # Frontend dependencies & scripts
+├── backend/                               # FastAPI service
 │   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                  (FastAPI app, CORS, router registration)
-│   │   ├── config.py                (settings read from environment variables)
-│   │   ├── schemas.py               (Pydantic models)
+│   │   ├── main.py                        # App setup, CORS, router registration
+│   │   ├── config.py                      # Environment-backed settings
+│   │   ├── schemas.py                     # Pydantic request/response models
 │   │   └── routes/
-│   │       ├── __init__.py
-│   │       ├── health.py            (GET /api/health)
-│   │       └── contact.py           (POST /api/contact, placeholder)
-│   ├── requirements.txt
-│   ├── .env.example
-│   └── README.md                    (how to create a venv, install, run)
-├── .gitignore                       (node_modules, .next, .venv, __pycache__, .env, .DS_Store)
-└── README.md                        (how to run both folders, where to change the name and timings)
+│   │       ├── health.py                  # GET /api/health
+│   │       └── contact.py                 # POST /api/contact (validation endpoint)
+│   ├── requirements.txt                   # Python dependencies
+│   └── runtime.txt                        # Python runtime version (3.11.9)
+├── render.yaml                            # Render web service Blueprint
+├── DEPLOYMENT_GUIDE.md                    # Hosting architecture & notes
+└── README.md
 ```
 
 ---
 
-## Getting Started
+## Deployment
 
-### 1. Frontend Setup & Run (Port 3000)
+The repository is organized as a monorepo with separate hosting for each layer:
 
-The frontend is completely self-contained and runs without needing the backend.
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the intro animation and portfolio placeholder.
-
-To verify code quality and build:
-```bash
-npm run lint
-npm run build
-```
-
-### 2. Backend Setup & Run (Port 8000)
-
-The backend is a starter FastAPI scaffold ready for expansion (contact form handling, email dispatch, persistence, etc.).
-
-**Windows (PowerShell):**
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-**macOS / Linux:**
-```bash
-cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-```
-
-The interactive API documentation is accessible at [http://localhost:8000/docs](http://localhost:8000/docs).
+- **Frontend (`frontend/`):** Deployed on **Vercel** as a Next.js application.
+- **Backend (`backend/`):** Configured for **Render** as a Python 3.11 web service via [`render.yaml`](render.yaml), exposing a health check at `/api/health` and CORS rules supporting Vercel preview and production origins (`https://*.vercel.app`).
 
 ---
 
-## Customization Guide
+## Connect With Me
 
-### How to Change the Name and Timings
+- **LinkedIn:** [linkedin.com/in/sahil-saini-a47b40324](https://www.linkedin.com/in/sahil-saini-a47b40324/)
+- **GitHub:** [github.com/Sahil-Dev404](https://github.com/Sahil-Dev404)
+- **Email:** [2005sahilsaini@gmail.com](mailto:2005sahilsaini@gmail.com)
 
-All intro configurations are centralized in [`frontend/components/intro/intro.config.ts`](frontend/components/intro/intro.config.ts):
+---
 
-```ts
-export const INTRO = {
-  firstName: "Sahil",   // line 1 of the huge red name
-  lastName: "Saini",    // line 2 of the huge red name
-  push: 4800,           // ms: character pushes wall across screen
-  hold: 1000,           // ms: pause on name page after wall exits
-  exit: 950,            // ms: name page slides up & away
-} as const;
-```
+## Acknowledgements
 
-Adjust `push`, `hold`, and `exit` to speed up or slow down each phase of the intro.
-
-### How to Replace or Edit the Character
-
-The character is an isolated SVG component in [`frontend/components/intro/Character.tsx`](frontend/components/intro/Character.tsx) paired with animation keyframes in [`frontend/components/intro/Character.module.css`](frontend/components/intro/Character.module.css).
-
-To substitute your own illustration:
-1. Replace the SVG in `Character.tsx`, ensuring the character's hands touch the right boundary of the viewBox (viewBox default `0 0 200 260`) so they align flush against the black wall.
-2. The walking cycle keyframes (leg rotations, body bobbing, foot unstep, and arm shoves) are defined in `Character.module.css`.
-
-### How to Customize Colors & Design Tokens
-
-CSS variables are defined in [`frontend/app/globals.css`](frontend/app/globals.css):
-- `--accent`: The red shade used for the hero name (`#FF4A3D`).
-- `--wall`: Pure black wall color (`#000000`).
-- `--ground`: Pure white background (`#FFFFFF`).
-- `--font-display`, `--font-mono`, `--font-body`: Managed via `next/font/google` in `layout.tsx`.
+- Visual and editorial inspiration drawn from interactive desk-collage layouts and wall-push intro concepts, implemented with custom components, typography, and motion tuning for my own portfolio.
+- Built with open-source libraries including Next.js, Tailwind CSS, GSAP, Framer Motion, Lottie, Lucide, and FastAPI.
